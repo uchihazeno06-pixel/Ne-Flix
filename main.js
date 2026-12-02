@@ -10,7 +10,7 @@ const VIDEO_EXTS = new Set([
 ]);
 const SUB_EXTS = ['srt', 'vtt'];
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY || '';
+const TMDB_API_KEY = '**********************************';
 const tmdb = new MovieDb(TMDB_API_KEY);
 
 // Single master database for everything
@@ -320,7 +320,7 @@ ipcMain.handle('get-season-details', async (_e, tmdbId, seasonNum) => {
 });
 
 ipcMain.handle('search-download', async (_e, query) => {
-  const url = `https://videodownloader.site/?q=${encodeURIComponent(query)}`;
+  const url = `https://*************.com/?q=${encodeURIComponent(query)}`;
   require('electron').shell.openExternal(url);
   return true;
 });
