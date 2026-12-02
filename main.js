@@ -320,7 +320,7 @@ ipcMain.handle('get-season-details', async (_e, tmdbId, seasonNum) => {
 });
 
 ipcMain.handle('search-download', async (_e, query) => {
-  const url = `https://*************.com/?q=${encodeURIComponent(query)}`;
+  const url = `https://themoviedb.org/?q=${encodeURIComponent(query)}`;
   require('electron').shell.openExternal(url);
   return true;
 });
