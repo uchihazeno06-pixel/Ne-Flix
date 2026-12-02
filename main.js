@@ -10,7 +10,7 @@ const VIDEO_EXTS = new Set([
 ]);
 const SUB_EXTS = ['srt', 'vtt'];
 
-const TMDB_API_KEY = '**********************************';
+const TMDB_API_KEY = 'process.env.TMDB_API_KEY || ''';
 const tmdb = new MovieDb(TMDB_API_KEY);
 
 // Single master database for everything
@@ -348,7 +348,7 @@ ipcMain.handle('scan-folders', async (event, folders) => {
   const db = loadDB();
   db.folders = folders;
   db.groups = groups;
-  // Notice we DO NOT delete the season cache or progress. It stays offline forever.
+  
   saveDB(db);
 
   return { folders, groups, totalFiles: allFiles.length };
