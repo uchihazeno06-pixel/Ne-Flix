@@ -24,11 +24,17 @@ A desktop local media library and streaming-style video player built with Electr
 
 ## Setup & Usage
 
-### Option 1: One-Click Launch (Windows)
-1. *(Optional)* Set your TMDB API key in your Windows environment variables (`TMDB_API_KEY`) if you want automatic poster and episode metadata matching.
-2. Double-click **`start.bat`**. On the first run, it will automatically install dependencies via `npm install` before launching the app.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- *(Optional)* A free API key from [The Movie Database (TMDB)](https://www.themoviedb.org/settings/api) for automatic poster, backdrop, and episode metadata matching.
 
-### Option 2: Run via Command Prompt
-1. Install dependencies:
+### Option 1: One-Click Launch (Windows)
+1. Clone or download this repository and open the folder.
+2. *(Optional)* Add `TMDB_API_KEY` to your Windows User Environment Variables if you want TMDB metadata.
+3. Double-click **`start.bat`**. On the first launch, it automatically installs dependencies (`npm install`) and starts the app.
+
+### Option 2: Run via Terminal (Command Prompt / PowerShell)
+1. Clone the repository and enter the project directory:
    ```cmd
-   npm install
+   git clone [https://github.com/uchihazeno06-pixel/Ne-Flix.git](https://github.com/uchihazeno06-pixel/Ne-Flix.git)
+   cd Ne-Flix
