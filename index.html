@@ -22,6 +22,8 @@
   #search:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(229,9,20,.15); }
   .nav-btn { background: none; border: 0; color: #ccc; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 12px; border-radius: 8px; transition: .2s; }
   .nav-btn:hover, .nav-btn.active { color: #fff; background: rgba(255,255,255,.1); }
+  #profileBtn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
+  #profileBtn:hover { background: rgba(255,255,255,.15); }
   #addFolder { margin-left: auto; background: linear-gradient(135deg, #e50914, #b00710); border: 0; color: #fff; padding: 10px 22px; border-radius: 24px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 20px rgba(229,9,20,.35); }
   #addFolder:hover { transform: translateY(-2px); }
   #addFolder:disabled { opacity: .4; cursor: default; }
@@ -44,6 +46,9 @@
   .card { background: var(--card); border-radius: 10px; overflow: hidden; cursor: pointer; position: relative; border: 1px solid rgba(255,255,255,.05); transition: transform .28s cubic-bezier(.2,.9,.3,1.2), box-shadow .28s, border-color .28s; animation: fadeUp .4s ease-out backwards; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   .card:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 18px 40px rgba(0,0,0,.7), 0 0 0 1px rgba(229,9,20,.4); border-color: rgba(229,9,20,.5); }
+  .remove-card-btn { position: absolute; bottom: 10px; right: 10px; z-index: 4; background: rgba(0,0,0,.78); border: 1px solid rgba(255,255,255,.2); color: #ccc; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; cursor: pointer; opacity: 0; transition: opacity .2s, background .2s, color .2s; }
+  .card:hover .remove-card-btn { opacity: 1; }
+  .remove-card-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
   .thumb { position: relative; aspect-ratio: 2/3; background: linear-gradient(135deg, #1e1e26, #10101a); overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .card:hover .thumb img { transform: scale(1.08); }
@@ -63,6 +68,16 @@
   .empty .pulse { display: inline-block; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, rgba(229,9,20,.35), transparent 70%); margin-bottom: 20px; animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.15); opacity: 1; } }
 
+  .history-list { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1280px; }
+  .history-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: 12px; padding: 14px 20px; transition: border-color .2s, background .2s; }
+  .history-row:hover { background: #21212c; border-color: rgba(229,9,20,.35); }
+  .history-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+  .history-poster { width: 44px; height: 66px; border-radius: 6px; object-fit: cover; background: #121218; flex-shrink: 0; }
+  .history-info { min-width: 0; flex: 1; }
+  .history-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history-sub { font-size: 12px; color: var(--muted); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history-actions { display: flex; gap: 10px; flex-shrink: 0; }
+
   #progressWrap { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(20,20,26,.95); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px 22px; min-width: 380px; display: none; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   #progressWrap.show { display: block; }
   #progressText { font-size: 13px; margin-bottom: 8px; display: flex; justify-content: space-between; color: #ccc; }
@@ -81,26 +96,26 @@
   .detail-overview { color: #bdbdbd; font-size: 15px; max-width: 800px; line-height: 1.6; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
   .back-btn { position: absolute; top: 24px; left: 24px; z-index: 3; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.15); color: #fff; padding: 10px 20px; border-radius: 24px; cursor: pointer; font-size: 14px; font-weight: 600; backdrop-filter: blur(8px); }
   .back-btn:hover { background: rgba(229,9,20,.8); border-color: var(--red); }
-  
+
   .episode-list { padding: 20px 50px 80px; display: flex; flex-direction: column; gap: 12px; max-width: 1200px; margin: 0 auto; width: 100%; }
   .episode { display: flex; align-items: center; gap: 20px; padding: 16px 20px; background: rgba(255,255,255,.03); border-radius: 10px; cursor: pointer; border: 1px solid transparent; transition: .2s; position: relative; overflow: hidden; }
   .episode:hover { background: rgba(255,255,255,.08); border-color: rgba(229,9,20,.5); transform: translateX(6px); }
   .episode.missing { opacity: .5; cursor: default; filter: grayscale(1); }
   .episode.missing:hover { transform: none; border-color: transparent; background: rgba(255,255,255,.03); }
-  
+
   .ep-thumb { width: 160px; aspect-ratio: 16/9; background: #222; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
   .ep-content { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .ep-header { display: flex; align-items: center; gap: 12px; }
   .ep-num { color: var(--red); font-weight: 800; font-size: 16px; }
   .ep-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ep-overview { font-size: 13px; color: #999; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  
+
   .ep-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: 10px; }
   .ep-btn { background: var(--red); color: #fff; border: 0; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
   .ep-btn:hover { background: #f6121d; transform: scale(1.05); }
   .ep-btn.download { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
   .ep-btn.download:hover { background: rgba(255,255,255,.2); }
-  
+
   .ep-progress-wrap { width: 120px; height: 4px; background: rgba(255,255,255,.1); border-radius: 2px; margin-top: 8px; overflow: hidden; }
   .ep-progress-fill { height: 100%; background: var(--red); }
 
@@ -109,7 +124,7 @@
   #player.controls-visible { cursor: default; }
   #videoEl { width: 100%; height: 100%; background: #000; outline: none; object-fit: contain; transition: filter .3s; }
   #videoEl::cue { background: rgba(0,0,0,.75); color: #fff; font-size: 1.4em; font-family: 'Segoe UI', system-ui, sans-serif; text-shadow: 0 2px 4px rgba(0,0,0,.9); line-height: 1.35; }
-  
+
   #player.drive-disconnected #videoEl { filter: blur(20px) brightness(0.3); }
 
   #driveErrorOverlay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 100; text-align: center; padding: 40px; background: rgba(0,0,0,.4); }
@@ -127,10 +142,19 @@
   #playerTop.visible { transform: translateY(0); pointer-events: auto; }
   #closePlayer { background: rgba(255,255,255,.1); border: 0; color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: grid; place-content: center; font-size: 18px; transition: .2s; flex-shrink: 0; }
   #closePlayer:hover { background: rgba(229,9,20,.8); transform: scale(1.1); }
-  
+
   #playerTitleWrap { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
   #playerTitle { font-size: 22px; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #playerSubTitle { font-size: 15px; font-weight: 500; color: #ccc; text-shadow: 0 2px 8px rgba(0,0,0,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  #epPickerBtn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 9px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #epPickerBtn:hover { background: rgba(229,9,20,.85); border-color: var(--red); }
+
+  #epPickerPanel { position: absolute; top: 82px; right: 40px; width: 340px; max-height: 62vh; overflow-y: auto; background: rgba(18,18,24,.96); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 14px; display: none; flex-direction: column; gap: 8px; z-index: 12; backdrop-filter: blur(12px); }
+  #epPickerPanel.show { display: flex; }
+  .picker-ep { padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.04); cursor: pointer; border: 1px solid transparent; }
+  .picker-ep:hover { background: rgba(255,255,255,.1); }
+  .picker-ep.active { border-color: var(--red); background: rgba(229,9,20,.16); }
 
   #playerBottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 40px 30px; background: linear-gradient(0deg, rgba(0,0,0,.95), transparent); transform: translateY(100%); transition: transform .35s cubic-bezier(.3,.9,.4,1); z-index: 4; pointer-events: none; display: flex; flex-direction: column; gap: 16px; }
   #playerBottom.visible { transform: translateY(0); pointer-events: auto; }
@@ -167,6 +191,12 @@
   #removeSubBtn { background: rgba(229,9,20,.2); border: 1px solid var(--red); color: var(--red); padding: 8px; border-radius: 6px; font-weight: 700; cursor: pointer; margin-top: 8px; transition: .2s; }
   #removeSubBtn:hover { background: var(--red); color: #fff; }
 
+  #profileModal { position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 300; display: none; align-items: center; justify-content: center; }
+  #profileModal.show { display: flex; }
+  .profile-box { background: #16161e; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 24px; width: 380px; display: flex; flex-direction: column; gap: 12px; }
+  .profile-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.05); }
+  .profile-box input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: rgba(0,0,0,.4); color: #fff; }
+
   @media (max-width: 800px) {
     header { padding: 12px 16px; gap: 10px; flex-wrap: wrap; }
     #search { max-width: 100%; order: 3; margin-top: 10px; }
@@ -180,6 +210,8 @@
     #subMenu { right: 20px; bottom: 80px; width: 220px; }
     #playerTitle { font-size: 18px; }
     #playerSubTitle { font-size: 13px; }
+    .history-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .history-title, .history-sub { white-space: normal; }
   }
 </style>
 </head>
@@ -188,8 +220,9 @@
 <header>
   <div class="logo" id="logoBtn">NE+FLIX</div>
   <button class="nav-btn active" data-tab="home">Home</button>
-  <button class="nav-btn" data-tab="history">My List</button>
+  <button class="nav-btn" data-tab="history">History</button>
   <input id="search" placeholder="Search titles…" autocomplete="off" />
+  <button id="profileBtn">Profile: Default</button>
   <button id="addFolder">+ Add Folder</button>
 </header>
 
@@ -228,7 +261,7 @@
 
 <div id="player">
   <video id="videoEl" autoplay crossorigin="anonymous"></video>
-  
+
   <div id="driveErrorOverlay">
     <h2>Drive Disconnected</h2>
     <p>The external hard drive where this video is stored was unplugged. Please plug it back in and click Resume.</p>
@@ -243,7 +276,10 @@
       <div id="playerTitle"></div>
       <div id="playerSubTitle"></div>
     </div>
+    <button id="epPickerBtn" style="display:none">Episodes</button>
   </div>
+
+  <div id="epPickerPanel"></div>
 
   <div id="subMenu">
     <div class="sub-row"><span>Size</span><input type="range" id="subSize" min="12" max="40" value="22"></div>
@@ -282,7 +318,20 @@
   </div>
 </div>
 
+<div id="profileModal">
+  <div class="profile-box">
+    <h3>Profiles</h3>
+    <div id="profileList"></div>
+    <input id="newProfileName" placeholder="New profile name" maxlength="24" />
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="action" id="closeProfileModal">Close</button>
+      <button class="action primary" id="createProfileBtn">Add Profile</button>
+    </div>
+  </div>
+</div>
+
 <script>
+  const api = window.neflixAPI || window.api;
   let folders = JSON.parse(localStorage.getItem('folders') || '[]');
   let allGroups = [];
   let currentTab = 'home';
@@ -291,11 +340,13 @@
   let scanning = false;
   let scanToken = 0;
   let progressMap = {};
+  let historyList = [];
+  let profilesData = { profiles: [], activeProfileId: 'default' };
   let lastVolume = 1;
   let controlsTimeout = null;
   let currentSubtitleBlob = null;
-  let playheadTimer = null; // Detects drive disconnection
-  
+  let playheadTimer = null;
+
   let subSettings = JSON.parse(localStorage.getItem('subSettings') || '{"size":22,"color":"#ffffff","bg":"#000000"}');
 
   const grid = document.getElementById('grid');
@@ -307,7 +358,7 @@
   const cancelBtn = document.getElementById('cancel');
   const addFolderBtn = document.getElementById('addFolder');
   const statusLabel = document.querySelector('#folderBar .label');
-  
+
   const player = document.getElementById('player');
   const videoEl = document.getElementById('videoEl');
   const driveErrorOverlay = document.getElementById('driveErrorOverlay');
@@ -316,11 +367,12 @@
   const playerBottom = document.getElementById('playerBottom');
   const playerTitle = document.getElementById('playerTitle');
   const playerSubTitle = document.getElementById('playerSubTitle');
+  const epPickerBtn = document.getElementById('epPickerBtn');
+  const epPickerPanel = document.getElementById('epPickerPanel');
   const timeline = document.getElementById('timeline');
   const timelinePlayed = document.getElementById('timelinePlayed');
   const timelineBuffered = document.getElementById('timelineBuffered');
   const timelineHandle = document.getElementById('timelineHandle');
-  const timelineHover = document.getElementById('timelineHover');
   const playPauseBtn = document.getElementById('playPause');
   const playerTime = document.getElementById('playerTime');
   const volumeFill = document.getElementById('volumeFill');
@@ -328,7 +380,7 @@
   const volumeKnob = document.getElementById('volumeKnob');
   const muteBtn = document.getElementById('muteBtn');
   const ccBtn = document.getElementById('ccBtn');
-  
+
   const subMenu = document.getElementById('subMenu');
   const subSize = document.getElementById('subSize');
   const subColor = document.getElementById('subColor');
@@ -351,16 +403,17 @@
     styleTag.innerHTML = `#videoEl::cue { background: ${subSettings.bg}; color: ${subSettings.color}; font-size: ${subSettings.size}px; }`;
     localStorage.setItem('subSettings', JSON.stringify(subSettings));
   }
-  
+
   subSize.addEventListener('input', (e) => { subSettings.size = e.target.value; updateSubStyles(); });
   subColor.addEventListener('input', (e) => { subSettings.color = e.target.value; updateSubStyles(); });
   subBg.addEventListener('input', (e) => { subSettings.bg = e.target.value; updateSubStyles(); });
-  
+
   document.getElementById('subSettingsBtn').addEventListener('click', (e) => {
     e.stopPropagation();
+    epPickerPanel.classList.remove('show');
     subMenu.classList.toggle('show');
   });
-  
+
   document.getElementById('removeSubBtn').addEventListener('click', () => {
     clearSubtitles();
     subMenu.classList.remove('show');
@@ -377,6 +430,74 @@
     const ratio = p.t / p.d;
     return (ratio > 0.02 && ratio < 0.95) ? p : null;
   }
+
+  async function refreshProfileState() {
+    if (api.getProfiles) {
+      profilesData = await api.getProfiles();
+      const active = profilesData.profiles.find(p => p.id === profilesData.activeProfileId);
+      document.getElementById('profileBtn').textContent = `Profile: ${active ? active.name : 'Default'}`;
+    }
+    progressMap = (await api.getProgress()) || {};
+    historyList = api.getHistory ? ((await api.getHistory()) || []) : [];
+  }
+
+  function renderProfileModal() {
+    const list = document.getElementById('profileList');
+    list.innerHTML = '';
+    (profilesData.profiles || []).forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'profile-item';
+      const active = p.id === profilesData.activeProfileId;
+      row.innerHTML = `<span>${p.name}${active ? ' (Active)' : ''}</span>`;
+      const btns = document.createElement('div');
+      btns.style.display = 'flex';
+      btns.style.gap = '6px';
+      if (!active) {
+        const sw = document.createElement('button');
+        sw.className = 'action primary';
+        sw.textContent = 'Switch';
+        sw.onclick = async () => {
+          await api.switchProfile(p.id);
+          await refreshProfileState();
+          renderProfileModal();
+          render();
+        };
+        btns.appendChild(sw);
+      }
+      if ((profilesData.profiles || []).length > 1 && api.deleteProfile) {
+        const del = document.createElement('button');
+        del.className = 'action';
+        del.textContent = 'Remove';
+        del.onclick = async () => {
+          await api.deleteProfile(p.id);
+          await refreshProfileState();
+          renderProfileModal();
+          render();
+        };
+        btns.appendChild(del);
+      }
+      row.appendChild(btns);
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('profileBtn').addEventListener('click', () => {
+    renderProfileModal();
+    document.getElementById('profileModal').classList.add('show');
+  });
+  document.getElementById('closeProfileModal').addEventListener('click', () => {
+    document.getElementById('profileModal').classList.remove('show');
+  });
+  document.getElementById('createProfileBtn').addEventListener('click', async () => {
+    const input = document.getElementById('newProfileName');
+    const name = input.value.trim();
+    if (!name || !api.createProfile) return;
+    await api.createProfile(name);
+    input.value = '';
+    await refreshProfileState();
+    renderProfileModal();
+    render();
+  });
 
   function makeCard(group, index) {
     const card = document.createElement('div');
@@ -411,6 +532,19 @@
       card.appendChild(badge);
     }
 
+    if (api.removeGroup) {
+      const remBtn = document.createElement('button');
+      remBtn.className = 'remove-card-btn';
+      remBtn.textContent = 'Remove';
+      remBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const res = await api.removeGroup(group.key);
+        allGroups = res.groups || [];
+        render();
+      });
+      card.appendChild(remBtn);
+    }
+
     const body = document.createElement('div');
     body.className = 'card-body';
     const title = document.createElement('div');
@@ -423,7 +557,7 @@
     sub.textContent = bits.length ? bits.join(' · ') : (group.isTV ? 'TV Series' : 'Movie');
     body.append(title, sub);
 
-    let lastEp = group.isTV ? group.episodes[group.episodes.length - 1] : group.files[0];
+    let lastEp = group.isTV ? group.episodes[0] : group.files[0];
     if (group.isTV) {
       let lastTime = 0;
       for (const ep of group.episodes) {
@@ -451,7 +585,10 @@
         }
         if (lastWatched) {
           const p = progressMap[lastWatched.path];
-          if (p.t > 10 && p.t < p.d - 10) { playFile(lastWatched, group); return; }
+          if (p && p.t > 2 && (!p.d || p.t < p.d - 10)) {
+            playFile(lastWatched, group);
+            return;
+          }
         }
         openDetail(group);
       } else {
@@ -462,17 +599,99 @@
     return card;
   }
 
-  function render() {
+  function renderHistory() {
     grid.innerHTML = '';
-    let filtered = allGroups;
-    
-    if (currentTab === 'history') {
-      filtered = allGroups.filter(g => {
-        if (g.isTV) return g.episodes.some(ep => progressMap[ep.path]);
-        return progressMap[g.files[0].path];
-      });
+    grid.style.display = 'block';
+    const q = search.value.trim().toLowerCase();
+    const items = historyList.filter(h => !q || (h.title || '').toLowerCase().includes(q));
+    if (!items.length) {
+      empty.style.display = 'block';
+      empty.innerHTML = '<strong>No watch history yet</strong> Start watching something!';
+      return;
     }
-    
+    empty.style.display = 'none';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'history-list';
+    items.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      const epText = item.isTV && item.season && item.episode
+        ? `S${String(item.season).padStart(2,'0')}E${String(item.episode).padStart(2,'0')}`
+        : 'Movie';
+      const dateStr = item.ts ? new Date(item.ts).toLocaleString() : '';
+
+      const left = document.createElement('div');
+      left.className = 'history-left';
+
+      if (item.posterUrl) {
+        const poster = document.createElement('img');
+        poster.className = 'history-poster';
+        poster.src = item.posterUrl;
+        poster.onerror = () => { poster.style.display = 'none'; };
+        left.appendChild(poster);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'history-info';
+      info.innerHTML = `
+        <div class="history-title">${item.title}</div>
+        <div class="history-sub">${epText} · ${fmt(item.t)} / ${fmt(item.d)}${dateStr ? ' · ' + dateStr : ''}</div>
+      `;
+      left.appendChild(info);
+
+      const actions = document.createElement('div');
+      actions.className = 'history-actions';
+
+      const resumeBtn = document.createElement('button');
+      resumeBtn.className = 'action primary';
+      resumeBtn.textContent = 'Resume';
+      resumeBtn.onclick = async () => {
+        const exists = api.fileExists ? await api.fileExists(item.filePath) : true;
+        if (!exists) {
+          alert('This video file is no longer in its folder, but your watch history is saved.');
+          return;
+        }
+        const grp = allGroups.find(g => g.key === item.groupKey) || {
+          key: item.groupKey,
+          title: item.title,
+          isTV: !!item.isTV,
+          posterUrl: item.posterUrl,
+          backdropUrl: item.backdropUrl,
+          year: item.year,
+          files: [{ path: item.filePath, season: item.season, episode: item.episode, name: item.title }],
+          episodes: [{ path: item.filePath, season: item.season, episode: item.episode, name: item.episodeTitle || item.title }]
+        };
+        const fileObj = (grp.episodes || grp.files || []).find(f => f.path === item.filePath) || { path: item.filePath, season: item.season, episode: item.episode, name: item.episodeTitle || item.title };
+        playFile(fileObj, grp);
+      };
+      actions.appendChild(resumeBtn);
+
+      const grpMatch = allGroups.find(g => g.key === item.groupKey);
+      if (grpMatch) {
+        const detBtn = document.createElement('button');
+        detBtn.className = 'action';
+        detBtn.textContent = 'Details';
+        detBtn.onclick = () => openDetail(grpMatch);
+        actions.appendChild(detBtn);
+      }
+
+      row.append(left, actions);
+      wrap.appendChild(row);
+    });
+    grid.appendChild(wrap);
+  }
+
+  function render() {
+    if (currentTab === 'history') {
+      renderHistory();
+      return;
+    }
+
+    grid.innerHTML = '';
+    grid.style.display = 'grid';
+    let filtered = allGroups;
+
     if (search.value) {
       const q = search.value.toLowerCase();
       filtered = filtered.filter(g => g.title.toLowerCase().includes(q));
@@ -480,25 +699,12 @@
 
     if (!filtered.length) {
       empty.style.display = 'block';
-      empty.innerHTML = currentTab === 'history' 
-        ? '<strong>No watch history yet</strong> Start watching something!'
-        : '<div class="pulse"></div><strong>Your library is empty</strong> Click "+ Add Folder" above.';
+      empty.innerHTML = '<div class="pulse"></div><strong>Your library is empty</strong> Click "+ Add Folder" above.';
       return;
     }
     empty.style.display = 'none';
-    
-    filtered.sort((a, b) => {
-      if (currentTab === 'history') {
-        const getTs = (g) => {
-          let max = 0;
-          g.files.forEach(f => { if (progressMap[f.path]) max = Math.max(max, progressMap[f.path].ts); });
-          return max;
-        };
-        return getTs(b) - getTs(a);
-      }
-      return a.title.localeCompare(b.title);
-    });
 
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
     filtered.forEach((g, i) => grid.appendChild(makeCard(g, i)));
   }
 
@@ -506,9 +712,9 @@
     currentGroup = group;
     const hero = document.getElementById('detailHero');
     hero.style.backgroundImage = group.backdropUrl ? `url("${group.backdropUrl}")` : (group.posterUrl ? `url("${group.posterUrl}")` : 'linear-gradient(135deg,#1a1a22,#0b0b0f)');
-    
+
     document.getElementById('detailTitle').textContent = group.title;
-    
+
     const meta = document.getElementById('detailMeta');
     meta.innerHTML = '';
     if (group.year) { const p = document.createElement('span'); p.className = 'pill'; p.textContent = group.year; meta.appendChild(p); }
@@ -522,14 +728,14 @@
     if (group.isTV) {
       const seasonsAvailable = [...new Set(group.episodes.map(e => e.season))].sort((a,b) => a-b);
       const maxSeason = Math.max(...seasonsAvailable);
-      
+
       list.innerHTML = '';
       const headerWrap = document.createElement('div');
       headerWrap.style.cssText = 'display: flex; align-items: center; gap: 20px; padding: 10px 0 20px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 20px;';
-      
+
       const seasonSelect = document.createElement('select');
       seasonSelect.style.cssText = 'background: rgba(0,0,0,.5); color: #fff; border: 1px solid rgba(255,255,255,.2); padding: 10px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; outline: none;';
-      
+
       for (let i = 1; i <= maxSeason; i++) {
         const opt = document.createElement('option');
         opt.value = i;
@@ -545,7 +751,7 @@
 
       async function loadSeason(sNum) {
         episodesWrap.innerHTML = '<div style="color:#888; padding: 20px;">Loading Season ' + sNum + '…</div>';
-        const tmdbEps = await window.api.getSeasonDetails(group.tmdbId, sNum);
+        const tmdbEps = await api.getSeasonDetails(group.tmdbId, sNum);
         episodesWrap.innerHTML = '';
 
         if (!tmdbEps || !tmdbEps.length) {
@@ -555,10 +761,10 @@
 
         for (const tmdbEp of tmdbEps) {
           const localFile = group.episodes.find(e => e.season === sNum && e.episode === tmdbEp.episode_number);
-          
+
           const row = document.createElement('div');
           row.className = 'episode' + (localFile ? '' : ' missing');
-          
+
           const imgUrl = tmdbEp.still_path ? `https://image.tmdb.org/t/p/w300${tmdbEp.still_path}` : '';
           const img = document.createElement(imgUrl ? 'img' : 'div');
           img.className = 'ep-thumb';
@@ -568,7 +774,7 @@
 
           const content = document.createElement('div');
           content.className = 'ep-content';
-          
+
           const header = document.createElement('div');
           header.className = 'ep-header';
           const num = document.createElement('div');
@@ -576,10 +782,10 @@
           const title = document.createElement('div');
           title.className = 'ep-title'; title.textContent = tmdbEp.name || 'Unknown Episode';
           header.append(num, title);
-          
+
           const overview = document.createElement('div');
           overview.className = 'ep-overview'; overview.textContent = tmdbEp.overview || 'No description available.';
-          
+
           content.append(header, overview);
 
           if (localFile) {
@@ -599,7 +805,7 @@
             miss.textContent = 'MISSING LOCALLY';
             content.appendChild(miss);
           }
-          
+
           row.appendChild(content);
 
           const actions = document.createElement('div');
@@ -618,12 +824,12 @@
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
               const query = `${group.title} S${String(sNum).padStart(2,'0')}E${String(tmdbEp.episode_number).padStart(2,'0')}`;
-              window.api.searchDownload(query);
+              api.searchDownload(query);
             });
             actions.appendChild(btn);
           }
           row.appendChild(actions);
-          
+
           episodesWrap.appendChild(row);
         }
       }
@@ -635,7 +841,7 @@
       list.innerHTML = '';
       const row = document.createElement('div');
       row.className = 'episode';
-      
+
       const content = document.createElement('div');
       content.className = 'ep-content';
       const header = document.createElement('div');
@@ -664,8 +870,30 @@
     detail.classList.remove('hidden');
     detail.scrollTop = 0;
   }
-  
+
   document.getElementById('backBtn').addEventListener('click', () => detail.classList.add('hidden'));
+
+  function renderEpisodePicker() {
+    epPickerPanel.innerHTML = '';
+    if (!currentGroup || !currentGroup.isTV || !currentGroup.episodes) return;
+    currentGroup.episodes.forEach(ep => {
+      const div = document.createElement('div');
+      div.className = 'picker-ep' + (currentPlaying && currentPlaying.file.path === ep.path ? ' active' : '');
+      div.innerHTML = `<strong>S${String(ep.season || 1).padStart(2,'0')}E${String(ep.episode || 1).padStart(2,'0')}</strong><div style="font-size:12px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ep.name}</div>`;
+      div.onclick = () => {
+        epPickerPanel.classList.remove('show');
+        playFile(ep, currentGroup);
+      };
+      epPickerPanel.appendChild(div);
+    });
+  }
+
+  epPickerBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    subMenu.classList.remove('show');
+    renderEpisodePicker();
+    epPickerPanel.classList.toggle('show');
+  });
 
   function updateNavButtons() {
     const prevBtn = document.getElementById('prevEpBtn');
@@ -673,8 +901,10 @@
     if (!currentGroup || !currentGroup.isTV) {
       prevBtn.style.display = 'none';
       nextBtn.style.display = 'none';
+      epPickerBtn.style.display = 'none';
       return;
     }
+    epPickerBtn.style.display = 'inline-block';
     const eps = currentGroup.episodes;
     const idx = eps.findIndex(e => e.path === currentPlaying.file.path);
     prevBtn.style.display = (idx > 0) ? 'grid' : 'none';
@@ -683,44 +913,44 @@
 
   async function playFile(file, group) {
     try {
-      if (currentPlaying) saveProgressNow(currentPlaying.file.path, videoEl.currentTime, videoEl.duration);
-      
+      if (currentPlaying) saveProgressNow(currentPlaying.file.path, videoEl.currentTime, videoEl.duration, currentPlaying.file, currentPlaying.group);
+
       clearSubtitles();
       videoEl.pause();
       videoEl.removeAttribute('src');
-      videoEl.load(); 
+      videoEl.load();
 
-      const url = await window.api.videoUrl(file.path);
+      const getUrl = api.videoUrl || api.getVideoUrl;
+      const url = await getUrl(file.path);
       videoEl.src = url;
       currentPlaying = { file, group };
       currentGroup = group;
-      
+
       playerTitle.textContent = group.title;
-      
+
       if (group.isTV) {
         playerSubTitle.textContent = `Season ${file.season}, Episode ${file.episode}`;
       } else {
         playerSubTitle.textContent = group.year || 'Movie';
       }
-      
+
       player.classList.add('show');
       detail.classList.add('hidden');
       subMenu.classList.remove('show');
+      epPickerPanel.classList.remove('show');
       player.classList.remove('drive-disconnected');
       driveErrorOverlay.classList.remove('show');
 
       updateNavButtons();
       autoLoadSubtitles(file.path);
 
-      const p = progressMap[file.path];
+      const p = progressMap[file.path] || historyList.find(h => h.filePath === file.path);
       videoEl.onloadedmetadata = () => {
-        if (p && p.t && p.d && p.t < p.d - 10) videoEl.currentTime = p.t;
-        setTimeout(() => { videoEl.play().catch(err => {}); }, 100);
+        if (p && p.t && (!p.d || p.t < p.d - 10)) videoEl.currentTime = p.t;
+        videoEl.play().catch(() => {});
       };
-      
-      // Start the watchdog that checks if the drive vanishes
-      startWatchdog();
 
+      startWatchdog();
       showControlsTemporarily();
     } catch (e) { console.error('Failed to play:', e); }
   }
@@ -728,23 +958,20 @@
   function startWatchdog() {
     if (playheadTimer) clearInterval(playheadTimer);
     let lastTime = 0;
-    
+
     playheadTimer = setInterval(() => {
-      // Only check if we are supposed to be playing
       if (videoEl.paused || videoEl.ended || !currentPlaying) return;
-      
-      // If the time hasn't moved in 3 seconds, the drive is probably gone
+
       if (videoEl.currentTime === lastTime) {
-        // Double check it's not just a temporary buffer spin
         setTimeout(() => {
           if (!videoEl.paused && videoEl.currentTime === lastTime && !videoEl.ended) {
-             player.classList.add('drive-disconnected');
-             driveErrorOverlay.classList.add('show');
-             videoEl.pause(); // Stop trying to download
+            player.classList.add('drive-disconnected');
+            driveErrorOverlay.classList.add('show');
+            videoEl.pause();
           }
         }, 2000);
       }
-      
+
       lastTime = videoEl.currentTime;
     }, 1000);
   }
@@ -754,8 +981,8 @@
       const currTime = videoEl.currentTime;
       player.classList.remove('drive-disconnected');
       driveErrorOverlay.classList.remove('show');
-      
-      videoEl.load(); 
+
+      videoEl.load();
       videoEl.onloadedmetadata = () => {
         videoEl.currentTime = currTime;
         videoEl.play().catch(() => {
@@ -768,43 +995,56 @@
   });
 
   async function closePlayer() {
-    if (currentPlaying) saveProgressNow(currentPlaying.file.path, videoEl.currentTime, videoEl.duration);
-    try { const isFs = await window.api.getFullscreen(); if (isFs) await window.api.setFullscreen(false); } catch {}
+    if (currentPlaying) saveProgressNow(currentPlaying.file.path, videoEl.currentTime, videoEl.duration, currentPlaying.file, currentPlaying.group);
+    try { const isFs = await api.getFullscreen(); if (isFs) await api.setFullscreen(false); } catch {}
     clearSubtitles();
     videoEl.pause();
     videoEl.removeAttribute('src');
     videoEl.load();
     player.classList.remove('show');
+    epPickerPanel.classList.remove('show');
     currentPlaying = null;
     if (playheadTimer) clearInterval(playheadTimer);
-    
+
     if (currentGroup) openDetail(currentGroup);
     else render();
   }
 
-  function saveProgressNow(key, t, d) {
+  function saveProgressNow(key, t, d, fileObj = null, groupObj = null) {
     if (!key || !d || !isFinite(d)) return;
-    progressMap[key] = { t, d, ts: Date.now() };
-    window.api.saveProgress(key, t, d);
+    const ts = Date.now();
+    progressMap[key] = { t, d, ts };
+    const meta = groupObj ? {
+      groupKey: groupObj.key,
+      title: groupObj.title,
+      isTV: !!groupObj.isTV,
+      season: fileObj ? fileObj.season : null,
+      episode: fileObj ? fileObj.episode : null,
+      episodeTitle: fileObj ? fileObj.name : '',
+      posterUrl: groupObj.posterUrl,
+      backdropUrl: groupObj.backdropUrl,
+      year: groupObj.year
+    } : null;
+    api.saveProgress(key, t, d, meta);
   }
 
   document.getElementById('closePlayer').addEventListener('click', closePlayer);
-  playPauseBtn.addEventListener('click', () => { 
-    if (videoEl.paused) videoEl.play().catch(()=>{}); 
-    else videoEl.pause(); 
+  playPauseBtn.addEventListener('click', () => {
+    if (videoEl.paused) videoEl.play().catch(()=>{});
+    else videoEl.pause();
   });
   videoEl.addEventListener('play', () => { playPauseBtn.textContent = '❚❚'; });
   videoEl.addEventListener('pause', () => { playPauseBtn.textContent = '▶'; });
 
   document.getElementById('skipBack').addEventListener('click', () => { videoEl.currentTime = Math.max(0, videoEl.currentTime - 10); });
   document.getElementById('skipFwd').addEventListener('click', () => { videoEl.currentTime = Math.min(videoEl.duration || 0, videoEl.currentTime + 10); });
-  
+
   document.getElementById('prevEpBtn').addEventListener('click', () => {
     const eps = currentGroup.episodes;
     const idx = eps.findIndex(e => e.path === currentPlaying.file.path);
     if (idx > 0) playFile(eps[idx - 1], currentGroup);
   });
-  
+
   document.getElementById('nextEpBtn').addEventListener('click', () => {
     const eps = currentGroup.episodes;
     const idx = eps.findIndex(e => e.path === currentPlaying.file.path);
@@ -834,8 +1074,8 @@
   }
 
   document.getElementById('fsBtn').addEventListener('click', async () => {
-    const isFs = await window.api.getFullscreen();
-    await window.api.setFullscreen(!isFs);
+    const isFs = await api.getFullscreen();
+    await api.setFullscreen(!isFs);
   });
 
   videoEl.addEventListener('timeupdate', () => {
@@ -846,7 +1086,7 @@
     playerTime.textContent = `${fmt(videoEl.currentTime)} / ${fmt(videoEl.duration)}`;
     if (currentPlaying && Date.now() - (window.lastSaveTime || 0) > 4000) {
       window.lastSaveTime = Date.now();
-      saveProgressNow(currentPlaying.file.path, videoEl.currentTime, videoEl.duration);
+      saveProgressNow(currentPlaying.file.path, videoEl.currentTime, videoEl.duration, currentPlaying.file, currentPlaying.group);
     }
   });
 
@@ -883,6 +1123,7 @@
       playerBottom.classList.remove('visible');
       player.classList.remove('controls-visible');
       subMenu.classList.remove('show');
+      epPickerPanel.classList.remove('show');
     }, 2500);
   }
   player.addEventListener('mousemove', () => { if (player.classList.contains('show')) showControlsTemporarily(); });
@@ -904,12 +1145,25 @@
   document.addEventListener('keydown', async e => {
     if (player.classList.contains('show')) {
       if (e.key === 'Escape') {
-        const isFs = await window.api.getFullscreen();
-        if (isFs) { await window.api.setFullscreen(false); } else { closePlayer(); }
+        const isFs = await api.getFullscreen();
+        if (isFs) { await api.setFullscreen(false); } else { closePlayer(); }
       }
       else if (e.key === ' ') { e.preventDefault(); if (videoEl.paused) videoEl.play().catch(()=>{}); else videoEl.pause(); }
       else if (e.key === 'ArrowLeft') videoEl.currentTime -= 10;
       else if (e.key === 'ArrowRight') videoEl.currentTime += 10;
+      else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        videoEl.muted = false;
+        const nextVol = Math.min(1, Number((videoEl.volume + 0.05).toFixed(2)));
+        videoEl.volume = nextVol;
+        if (nextVol > 0) lastVolume = nextVol;
+      }
+      else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextVol = Math.max(0, Number((videoEl.volume - 0.05).toFixed(2)));
+        videoEl.volume = nextVol;
+        videoEl.muted = nextVol === 0;
+      }
       else if (e.key.toLowerCase() === 'm') muteBtn.click();
       else if (e.key.toLowerCase() === 'f') document.getElementById('fsBtn').click();
       else if (e.key.toLowerCase() === 'n') document.getElementById('nextEpBtn').click();
@@ -942,7 +1196,7 @@
 
   async function autoLoadSubtitles(videoPath) {
     clearSubtitles();
-    const subs = await window.api.getSubtitles(videoPath);
+    const subs = await api.getSubtitles(videoPath);
     if (!subs.length) return;
     attachSubtitle(subs[0].vtt, subs[0].lang);
   }
@@ -953,20 +1207,23 @@
       track.mode = track.mode === 'showing' ? 'hidden' : 'showing';
       ccBtn.style.opacity = track.mode === 'showing' ? '1' : '0.5';
     } else {
-      const result = await window.api.pickSubtitleFile();
+      const result = await api.pickSubtitleFile();
       if (result && result.success) attachSubtitle(result.vtt, result.filename);
     }
   });
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentTab = btn.dataset.tab;
+      if (currentTab === 'history' && api.getHistory) {
+        historyList = (await api.getHistory()) || [];
+      }
       render();
     });
   });
-  
+
   document.getElementById('logoBtn').addEventListener('click', () => {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelector('.nav-btn[data-tab="home"]').classList.add('active');
@@ -983,14 +1240,14 @@
     cancelBtn.style.display = 'inline-block';
     document.getElementById('progressWrap').classList.add('show');
     document.getElementById('progressBar').style.width = '0%';
-    
+
     try {
-      const result = await window.api.scanFolders(folders);
+      const result = await api.scanFolders(folders);
       if (myToken !== scanToken) return;
-      
+
       allGroups = result.groups;
-      progressMap = await window.api.getProgress() || {};
-      
+      await refreshProfileState();
+
       statusLabel.textContent = `${folders.length} folder(s) · ${allGroups.length} titles · ${result.totalFiles} files`;
       render();
     } catch (e) {
@@ -1005,13 +1262,13 @@
     }
   }
 
-  window.api.onScanProgress(({ done, total }) => {
+  api.onScanProgress(({ done, total }) => {
     document.getElementById('progressBar').style.width = (done / total * 100) + '%';
     document.getElementById('progressCount').textContent = `${done} / ${total}`;
   });
 
   addFolderBtn.addEventListener('click', async () => {
-    const folder = await window.api.pickFolder();
+    const folder = await api.pickFolder();
     if (!folder) return;
     if (!folders.includes(folder)) {
       folders.push(folder); saveFolders(); renderChips(); rescan();
@@ -1034,8 +1291,8 @@
 
   async function boot() {
     renderChips();
-    progressMap = await window.api.getProgress() || {};
-    const cached = await window.api.getCachedLibrary();
+    await refreshProfileState();
+    const cached = await api.getCachedLibrary();
     if (cached && cached.groups) {
       allGroups = cached.groups;
       statusLabel.textContent = `${cached.folders.length} folder(s) · ${allGroups.length} titles (cached)`;
